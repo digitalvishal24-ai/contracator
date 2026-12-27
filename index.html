@@ -389,7 +389,6 @@
 </head>
 <body>
 
-  <!-- Action Toolbar -->
   <div class="toolbar no-print">
     <div class="toolbar-group">
       <button class="btn-secondary" onclick="addRoom()">+ Add Room / Section</button>
@@ -401,9 +400,7 @@
     </div>
   </div>
 
-  <!-- Main Quotation Sheet -->
   <div class="sheet" id="quotationSheet">
-    <!-- Letterhead -->
     <div class="header-top">
       <div style="width: 140px;"></div>
       <div class="blessing" contenteditable="true">|| Jay Shree Ganesh Namha ||</div>
@@ -418,7 +415,6 @@
       Room No. 604, Gali No. 9, Meetha Khadi, Jay Bajarang Nagar, Uttan Road, Bhayandar (West), Thane - 401 101
     </div>
 
-    <!-- Client & Quote Info -->
     <div class="meta-grid">
       <div class="meta-field">
         <label>Client Name:</label>
@@ -438,10 +434,8 @@
       </div>
     </div>
 
-    <!-- Rooms Container -->
     <div id="roomsContainer"></div>
 
-    <!-- Grand Total (No GST) -->
     <div class="grand-total-box">
       <div class="total-table">
         <div class="total-row">
@@ -451,7 +445,6 @@
       </div>
     </div>
 
-    <!-- Interactive Sketch Pad -->
     <div class="sketch-section no-print" id="sketchPadBox">
       <div class="sketch-header">
         <div class="sketch-title">Furniture Design &amp; Size Sketch Pad (Ungli ya Mouse se draw karein)</div>
@@ -470,13 +463,11 @@
       </div>
     </div>
 
-    <!-- Attached Sketches Output -->
     <div id="attachedSketchesSection" style="display:none; margin-top:20px;">
       <div style="font-weight:700; color:var(--brand-red); font-size:15px; margin-bottom:8px;">Furniture Layout &amp; Size Drawings:</div>
       <div class="saved-sketches" id="savedSketchesGrid"></div>
     </div>
 
-    <!-- Footer Note & Signature -->
     <div class="signature-row">
       <div contenteditable="true">* Note: Material &amp; Labour included as discussed. No GST applicable.</div>
       <div>For <strong>RAJU JAISWAL</strong></div>
@@ -507,41 +498,54 @@
       return Number(num || 0).toLocaleString('en-IN');
     }
 
-    function createRoomElement(roomData = { name: "New Room", items: [{ desc: "", size: "", amount: "" }] }) {
+    function createRoomElement(roomData) {
+      if (!roomData) {
+        roomData = { name: "New Room", items: [{ desc: "", size: "", amount: "" }] };
+      }
       const roomDiv = document.createElement('div');
       roomDiv.className = 'room-card';
 
-      roomDiv.innerHTML = `
-        <div class="room-header">
-          <input type="text" class="room-title-input" value="${roomData.name}" placeholder="Room Name (e.g. 2nd Room / Hall)" />
-          <button class="btn-danger no-print" onclick="removeRoom(this)">Remove Room</button>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Furniture / Work Description</th>
-              <th style="width:160px;">Size (Feet/Inch)</th>
-              <th class="amount-col">Amount (&#8377;)</th>
-              <th class="no-print" style="width:40px;"></th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-        <div class="room-footer">
-          <button class="btn-secondary no-print" style="padding:5px 10px; font-size:12px;" onclick="addItemRow(this)">+ Add Item</button>
-          <div><strong>Room Total: &#8377; <span class="room-subtotal">0</span></strong></div>
-        </div>
+      const headerDiv = document.createElement('div');
+      headerDiv.className = 'room-header';
+      headerDiv.innerHTML = `
+        <input type="text" class="room-title-input" value="${roomData.name}" placeholder="Room Name (e.g. 2nd Room / Hall)" />
+        <button class="btn-danger no-print" onclick="removeRoom(this)">Remove Room</button>
       `;
+      roomDiv.appendChild(headerDiv);
 
-      const tbody = roomDiv.querySelector('tbody');
-      roomData.items.forEach(item => {
+      const table = document.createElement('table');
+      table.innerHTML = `
+        <thead>
+          <tr>
+            <th>Furniture / Work Description</th>
+            <th style="width:160px;">Size (Feet/Inch)</th>
+            <th class="amount-col">Amount (&#8377;)</th>
+            <th class="no-print" style="width:40px;"></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      `;
+      const tbody = table.querySelector('tbody');
+      roomData.items.forEach(function(item) {
         tbody.appendChild(createItemRow(item));
       });
+      roomDiv.appendChild(table);
+
+      const footerDiv = document.createElement('div');
+      footerDiv.className = 'room-footer';
+      footerDiv.innerHTML = `
+        <button class="btn-secondary no-print" style="padding:5px 10px; font-size:12px;" onclick="addItemRow(this)">+ Add Item</button>
+        <div><strong>Room Total: &#8377; <span class="room-subtotal">0</span></strong></div>
+      `;
+      roomDiv.appendChild(footerDiv);
 
       return roomDiv;
     }
 
-    function createItemRow(item = { desc: "", size: "", amount: "" }) {
+    function createItemRow(item) {
+      if (!item) {
+        item = { desc: "", size: "", amount: "" };
+      }
       const tr = document.createElement('tr');
       tr.innerHTML = `
         <td><input type="text" value="${item.desc}" placeholder="e.g. TV Unit / Wardrobe" /></td>
@@ -575,9 +579,9 @@
 
     function recalculateTotals() {
       let grandTotal = 0;
-      document.querySelectorAll('.room-card').forEach(card => {
+      document.querySelectorAll('.room-card').forEach(function(card) {
         let roomSum = 0;
-        card.querySelectorAll('tbody tr').forEach(row => {
+        card.querySelectorAll('tbody tr').forEach(function(row) {
           const val = parseFloat(row.querySelector('input[type="number"]').value) || 0;
           roomSum += val;
         });
@@ -588,10 +592,11 @@
     }
 
     const container = document.getElementById('roomsContainer');
-    initialRooms.forEach(r => container.appendChild(createRoomElement(r)));
+    initialRooms.forEach(function(r) {
+      container.appendChild(createRoomElement(r));
+    });
     recalculateTotals();
 
-    // Drawing Canvas Logic
     const canvas = document.getElementById('drawCanvas');
     const ctx = canvas.getContext('2d');
     let drawing = false;
@@ -682,7 +687,7 @@
       const total = document.getElementById('grandTotal').textContent;
       let msg = `*RAJU JAISWAL - Carpentry & Interior Estimate*\nClient: ${client}\n\n`;
 
-      document.querySelectorAll('.room-card').forEach(card => {
+      document.querySelectorAll('.room-card').forEach(function(card) {
         const roomName = card.querySelector('.room-title-input').value;
         const sub = card.querySelector('.room-subtotal').textContent;
         msg += `*${roomName}*: Rs. ${sub}\n`;
