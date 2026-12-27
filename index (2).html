@@ -1,227 +1,696 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Quotation Maker</title>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<style>
-body{font-family:Inter,system-ui,sans-serif}
-.f{width:100%;border:1px solid #d1d5db;border-radius:8px;padding:9px 10px;font-size:16px;background:#fff;min-width:0}
-.f:focus{outline:2px solid #f59e0b}
-.c{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px}
-h2{font-weight:700;margin-bottom:10px}
-label{display:block;font-size:12px;color:#4b5563}
-.b{border-radius:8px;padding:10px 12px;font-weight:600;font-size:14px}
-#doc{display:none}
-@media screen{
-body{background:linear-gradient(180deg,#eef0fb,#fdf6e9) fixed!important;color:#14213d}
-#app>h1{background:linear-gradient(135deg,#0f1b4c,#3b2a7a 60%,#6d2e7f);color:#fff;border:0;border-bottom:4px solid #e5b84b;border-radius:18px;padding:22px 16px;font-size:24px;box-shadow:0 12px 28px -12px #3b2a7a}
-.c{--a:#4f46e5;border:0;border-top:4px solid var(--a);border-radius:16px;box-shadow:0 8px 24px -14px rgba(20,33,61,.4)}
-.c h2,.c summary{color:var(--a)}
-.c:nth-child(2){--a:#6d2e7f}.c:nth-child(3){--a:#b7791f}.c:nth-child(4){--a:#0f766e}.c:nth-child(5){--a:#4f46e5}.c:nth-child(6){--a:#be185d}.c:nth-child(7){--a:#15803d}.c:nth-child(8){--a:#475569}
-.f{border-color:#d9dcef;border-radius:10px}.f:focus{outline:2px solid #e5b84b}
-.b{border-radius:12px}
-.bg-gray-900{background:linear-gradient(135deg,#0f1b4c,#4338ca)!important}
-.bg-green-700{background:linear-gradient(135deg,#047857,#16a34a)!important}
-.bg-amber-500{background:linear-gradient(135deg,#f6d47a,#d99a1e)!important;color:#1f1300}
-#rows>div{background:#f6f7ff;border-color:#dfe2fb}
-#totals>div:last-child{background:linear-gradient(135deg,#0f1b4c,#3b2a7a);color:#f6d47a;border:0;border-radius:12px;padding:12px;margin-top:8px}
-#bar{background:#0f1b4c;color:#fff;border-top:3px solid #e5b84b}
-#barTotal{color:#f6d47a;font-size:18px}
-#bar .bg-gray-900{background:linear-gradient(135deg,#f6d47a,#d99a1e)!important;color:#1f1300}
-}
-@media print{
-@page{size:A4;margin:12mm}
-body{background:#fff!important;padding:0!important;color:#111}
-#app,#bar{display:none!important}
-#doc{display:block;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-#doc header{display:flex;gap:12px;align-items:center;border-bottom:4px solid #d4a017;padding-bottom:8px}
-#doc img.logo{max-height:70px;max-width:120px}
-#doc h1{color:#0f1b4c;font-size:18pt;font-weight:800}
-#doc table{width:100%;border-collapse:collapse;margin:10px 0}
-#doc th,#doc td{border:1px solid #bbb;padding:5px 7px;text-align:left;vertical-align:top}
-#doc th{background:#0f1b4c;color:#f6d47a}
-#doc .r{text-align:right;white-space:nowrap}
-#doc .keep{break-inside:avoid}
-#doc tr{break-inside:avoid}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raju Jaiswal - Carpenter & Interior Quotation Maker</title>
+  <style>
+    :root {
+      --brand-red: #a32622;
+      --border-color: #cbd5e1;
+      --bg-gray: #f1f5f9;
+      --text-dark: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: var(--bg-gray);
+      color: var(--text-dark);
+    }
+
+    .toolbar {
+      max-width: 850px;
+      margin: 0 auto 16px auto;
+      background: #ffffff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--brand-red);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #871e1b;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: #15803d;
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #166534;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+
+    /* A4 Paper Container */
+    .sheet {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 28px 32px;
+      border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+      border-top: 6px solid var(--brand-red);
+    }
+
+    /* Letterhead */
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .blessing {
+      text-align: center;
+      flex: 1;
+      font-style: italic;
+    }
+
+    .brand-title {
+      text-align: center;
+      color: var(--brand-red);
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin: 4px 0;
+      text-transform: uppercase;
+    }
+
+    .brand-subtitle {
+      text-align: center;
+      background: #f8fafc;
+      border-top: 1px solid #94a3b8;
+      border-bottom: 1px solid #94a3b8;
+      padding: 4px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #0f172a;
+    }
+
+    .brand-address {
+      text-align: center;
+      font-size: 12px;
+      color: #475569;
+      margin-top: 6px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--brand-red);
+    }
+
+    /* Meta Row */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+
+    .meta-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-field label {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .meta-field input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px dashed #64748b;
+      padding: 4px 6px;
+      font-size: 14px;
+      color: #0f172a;
+      background: transparent;
+    }
+
+    /* Room Sections */
+    .room-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .room-header {
+      background: #f8fafc;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .room-title-input {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brand-red);
+      border: none;
+      background: transparent;
+      width: 65%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    td input {
+      width: 100%;
+      border: 1px solid transparent;
+      padding: 4px 6px;
+      font-size: 14px;
+      border-radius: 4px;
+    }
+
+    td input:focus {
+      outline: none;
+      border-color: #94a3b8;
+      background: #fffbeb;
+    }
+
+    .amount-col {
+      text-align: right;
+      width: 140px;
+    }
+
+    .amount-col input {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .room-footer {
+      padding: 8px 12px;
+      background: #fafafa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    /* Total Box */
+    .grand-total-box {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+
+    .total-table {
+      width: 320px;
+      border: 2px solid var(--brand-red);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 14px;
+      font-size: 18px;
+      font-weight: 800;
+      background: #fef2f2;
+      color: var(--brand-red);
+    }
+
+    /* Drawing Pad Section */
+    .sketch-section {
+      margin-top: 22px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 12px;
+      background: #ffffff;
+    }
+
+    .sketch-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sketch-title {
+      font-weight: 700;
+      color: var(--brand-red);
+      font-size: 15px;
+    }
+
+    .canvas-wrapper {
+      border: 1px dashed #64748b;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 16px 16px;
+      border-radius: 4px;
+      touch-action: none;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 260px;
+      cursor: crosshair;
+    }
+
+    .saved-sketches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .sketch-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px;
+      background: #f8fafc;
+      position: relative;
+    }
+
+    .sketch-item img {
+      width: 100%;
+      height: auto;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      border-radius: 4px;
+    }
+
+    .sketch-caption {
+      width: 100%;
+      margin-top: 6px;
+      border: none;
+      border-bottom: 1px solid #94a3b8;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 3px;
+    }
+
+    .signature-row {
+      margin-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .toolbar, .no-print {
+        display: none !important;
+      }
+      .sheet {
+        box-shadow: none;
+        padding: 12px;
+        max-width: 100%;
+      }
+      .room-card {
+        break-inside: avoid;
+      }
+      .sketch-item {
+        break-inside: avoid;
+      }
+      input {
+        border: none !important;
+      }
+    }
+  </style>
 </head>
-<body class="bg-gray-100 text-gray-900 pb-28">
-<main id="app" class="max-w-xl mx-auto p-3 space-y-3">
-<h1 class="text-xl font-extrabold border-b-4 border-amber-500 pb-2">Quotation Maker</h1>
+<body>
 
-<details class="c" open><summary class="font-bold">Company details (saved automatically)</summary>
-<div class="space-y-2 mt-3">
-<label>Company name<input class="f" data-co="name"></label>
-<label>Tagline<input class="f" data-co="tag"></label>
-<div class="grid grid-cols-2 gap-2">
-<label>Phone<input class="f" data-co="phone" inputmode="tel"></label>
-<label>City / Area<input class="f" data-co="city"></label></div>
-<label>GSTIN (optional)<input class="f" data-co="gstin"></label>
-<label>Company logo<input type="file" accept="image/*" data-img="logo" class="f"></label>
-<label>Signature image<input type="file" accept="image/*" data-img="sign" class="f"></label>
-<label>Or typed signatory name<input class="f" data-co="signName"></label>
-<div class="flex gap-4 text-sm text-red-600"><button data-act="rmlogo">Remove logo</button><button data-act="rmsign">Remove signature</button></div>
-</div></details>
+  <!-- Action Toolbar -->
+  <div class="toolbar no-print">
+    <div class="toolbar-group">
+      <button class="btn-secondary" onclick="addRoom()">+ Add Room / Section</button>
+      <button class="btn-secondary" onclick="toggleSketchPad()">Draw Furniture Size</button>
+    </div>
+    <div class="toolbar-group">
+      <button class="btn-success" onclick="shareWhatsApp()">WhatsApp Total</button>
+      <button class="btn-primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
 
-<section class="c grid grid-cols-2 gap-2">
-<label>Quotation no.<input class="f" data-q="no"></label>
-<label>Date<input type="date" class="f" data-q="date"></label>
-</section>
+  <!-- Main Quotation Sheet -->
+  <div class="sheet" id="quotationSheet">
+    <!-- Letterhead -->
+    <div class="header-top">
+      <div style="width: 140px;"></div>
+      <div class="blessing" contenteditable="true">|| Jay Shree Ganesh Namha ||</div>
+      <div style="width: 160px; text-align: right;" contenteditable="true">Mob. No. 9768412972</div>
+    </div>
 
-<section class="c space-y-2"><h2>Client and site</h2>
-<label>Client name<input class="f" data-q="client"></label>
-<label>Client WhatsApp number<input class="f" data-q="wa" inputmode="tel"></label>
-<label>Society / Building<input class="f" data-q="society"></label>
-<label>Site / Flat address<textarea class="f" rows="2" data-q="address"></textarea></label>
-<div class="grid grid-cols-2 gap-2"><button class="b" data-type="With Material">With Material</button><button class="b" data-type="Labour Only">Labour Only</button></div>
-</section>
+    <div class="brand-title" contenteditable="true">RAJU JAISWAL</div>
+    <div class="brand-subtitle" contenteditable="true">
+      CIVIL, CARPENTRY, PAINTING, PLUMBING, SLIDING &amp; ALL WORK
+    </div>
+    <div class="brand-address" contenteditable="true">
+      Room No. 604, Gali No. 9, Meetha Khadi, Jay Bajarang Nagar, Uttan Road, Bhayandar (West), Thane - 401 101
+    </div>
 
-<section class="c"><h2>Work items</h2>
-<select id="preset" class="f mb-2" aria-label="Quick add preset work"></select>
-<div id="rows" class="space-y-2"></div>
-<button class="b w-full mt-2 border-2 border-dashed border-gray-400" data-act="blank">+ Add Blank Row</button>
-<details class="mt-3"><summary class="text-sm font-semibold text-amber-700">Edit my rate card</summary>
-<div id="rates" class="space-y-2 mt-2"></div>
-<div class="grid grid-cols-2 gap-2 mt-2"><button class="b bg-gray-200" data-act="addRate">+ New preset</button><button class="b bg-gray-900 text-white" data-act="saveRates">Save My Rate Card</button></div>
-</details></section>
+    <!-- Client & Quote Info -->
+    <div class="meta-grid">
+      <div class="meta-field">
+        <label>Client Name:</label>
+        <input type="text" id="clientName" placeholder="Enter client name..." />
+      </div>
+      <div class="meta-field">
+        <label>Date:</label>
+        <input type="date" id="quoteDate" />
+      </div>
+      <div class="meta-field">
+        <label>Site / Flat:</label>
+        <input type="text" id="siteAddress" placeholder="Building / Room No..." />
+      </div>
+      <div class="meta-field">
+        <label>Ref No.:</label>
+        <input type="text" id="refNo" placeholder="QT-01" />
+      </div>
+    </div>
 
-<section class="c space-y-2"><h2>Totals</h2>
-<div class="grid grid-cols-2 gap-2">
-<label>Discount (₹)<input type="number" min="0" class="f" data-q="disc"></label>
-<label>GST<select class="f" data-q="gst"><option value="0">0% No GST</option><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option></select></label></div>
-<p id="gstWarn" class="text-xs text-red-600"></p>
-<div id="totals" class="text-sm"></div>
-</section>
+    <!-- Rooms Container -->
+    <div id="roomsContainer"></div>
 
-<section class="c"><h2>Payment schedule</h2><div id="miles" class="space-y-2"></div><p id="pctWarn" class="text-xs text-red-600 mt-1"></p></section>
+    <!-- Grand Total (No GST) -->
+    <div class="grand-total-box">
+      <div class="total-table">
+        <div class="total-row">
+          <span>TOTAL ESTIMATE</span>
+          <span>&#8377; <span id="grandTotal">0</span></span>
+        </div>
+      </div>
+    </div>
 
-<section class="c"><h2>Terms and conditions</h2><textarea class="f" rows="5" data-co="terms"></textarea></section>
-<button class="b w-full text-red-600" data-act="reset">New Quote / Reset</button>
-</main>
+    <!-- Interactive Sketch Pad -->
+    <div class="sketch-section no-print" id="sketchPadBox">
+      <div class="sketch-header">
+        <div class="sketch-title">Furniture Design &amp; Size Sketch Pad (Ungli ya Mouse se draw karein)</div>
+        <div class="toolbar-group">
+          <button class="btn-secondary" onclick="setPenColor('#0f172a')">Black Pen</button>
+          <button class="btn-secondary" style="color:#b91c1c;" onclick="setPenColor('#b91c1c')">Red Size Line</button>
+          <button class="btn-secondary" onclick="clearCanvas()">Clear</button>
+          <button class="btn-primary" onclick="attachSketch()">+ Attach to Quotation</button>
+        </div>
+      </div>
+      <div style="margin-bottom:8px;">
+        <input type="text" id="sketchLabelInput" placeholder="Drawing Title &amp; Size likhein (e.g. Bedroom Kapat - 8ft x 9ft)" style="width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:4px; font-size:13px;" />
+      </div>
+      <div class="canvas-wrapper">
+        <canvas id="drawCanvas" width="780" height="260"></canvas>
+      </div>
+    </div>
 
-<nav id="bar" class="fixed bottom-0 inset-x-0 bg-white border-t p-2" style="padding-bottom:calc(8px + env(safe-area-inset-bottom))">
-<div class="max-w-xl mx-auto"><div class="flex justify-between font-bold px-1 mb-1"><span>Grand Total</span><span id="barTotal"></span></div>
-<div class="grid grid-cols-2 gap-2"><button class="b bg-gray-900 text-white" data-act="print">Download / Print PDF</button><button class="b bg-green-700 text-white" data-act="share">Share on WhatsApp</button></div></div></nav>
-<div id="doc"></div>
+    <!-- Attached Sketches Output -->
+    <div id="attachedSketchesSection" style="display:none; margin-top:20px;">
+      <div style="font-weight:700; color:var(--brand-red); font-size:15px; margin-bottom:8px;">Furniture Layout &amp; Size Drawings:</div>
+      <div class="saved-sketches" id="savedSketchesGrid"></div>
+    </div>
 
-<script>
-const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
-const UNITS=['sq.ft','r.ft','point','nos','kg','job'];
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const inr=n=>(n<0?'-':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN');
-const num=v=>Math.max(0,parseFloat(v)||0);
-const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-const niceDate=s=>s?s.split('-').reverse().join('/'):'';
+    <!-- Footer Note & Signature -->
+    <div class="signature-row">
+      <div contenteditable="true">* Note: Material &amp; Labour included as discussed. No GST applicable.</div>
+      <div>For <strong>RAJU JAISWAL</strong></div>
+    </div>
+  </div>
 
-let co=Object.assign({name:'Fix2Build Contracting & Repairs',tag:'Civil, Interior, Painting, Electrical & Fabrication',phone:'7977585796',city:'Mira-Bhayandar & Mumbai',gstin:'',signName:'',logo:'',sign:'',
-terms:'1. Quotation valid for 15 days.\n2. Extra civil/plumbing changes will be charged extra.\n3. Water & electricity at site to be provided by client.',
-miles:[['Advance',40],['Mid-Work',40],['On Completion',20]]},load('qm_co',{}));
-let rates=load('qm_rates',[
-['Interior Wall Putty + 2 Coat Emulsion Paint','sq.ft',28],['Vitrified Floor Tiles Fitting (Labour + Chemical)','sq.ft',65],['Gypsum / POP Plain False Ceiling','sq.ft',95],['Electrical Concealed Point Wiring','point',850],['MS Safety Door / Window Grill Fabrication','sq.ft',240],['Bathroom Chemical Waterproofing','sq.ft',75],['Modular Kitchen / Wardrobe Laminate Work','sq.ft',1350],['Split AC Installation & Copper Piping','job',2200]]);
-let seq=load('qm_seq',101);
-const fresh=()=>({no:`QT-${new Date().getFullYear()}-${seq}`,date:today(),client:'',wa:'',society:'',address:'',type:'With Material',disc:'',gst:'0',items:[]});
-let q=load('qm_q',null)||fresh();
+  <script>
+    document.getElementById('quoteDate').valueAsDate = new Date();
 
-const unitSel=(u,attr)=>`<select class="f" ${attr}>${UNITS.map(x=>`<option${x===u?' selected':''}>${x}</option>`).join('')}</select>`;
-function saveAll(){const a=store('qm_q',q),b=store('qm_co',co);if(!a||!b)$('#gstWarn').textContent='Could not save on this phone. Storage is full or blocked.'}
+    const initialRooms = [
+      {
+        name: "1st Room",
+        items: [
+          { desc: "Bedroom Kapat", size: "8 x 9 feet", amount: 100800 },
+          { desc: "Bed and Side Table", size: "", amount: 48400 },
+          { desc: "Dressing Table", size: "2 x 6 feet", amount: 16800 }
+        ]
+      },
+      {
+        name: "Kitchen",
+        items: [
+          { desc: "Kitchen Kapat", size: "30 x 9 feet", amount: 32200 }
+        ]
+      }
+    ];
 
-function calc(){
- const sub=q.items.reduce((s,i)=>s+Math.round(num(i.qty)*num(i.rate)),0);
- const disc=Math.min(sub,Math.round(num(q.disc))), gst=Math.round((sub-disc)*q.gst/100), total=sub-disc+gst;
- const pct=co.miles.reduce((s,m)=>s+num(m[1]),0);
- const pay=co.miles.map(m=>Math.round(total*num(m[1])/100));
- if(Math.abs(pct-100)<.01) pay[2]=total-pay[0]-pay[1];
- return{sub,disc,gst,total,pct,pay};
-}
-function update(){
- const t=calc();
- q.items.forEach((i,n)=>{const e=$(`#amt${n}`);if(e)e.textContent=inr(num(i.qty)*num(i.rate))});
- $('#gstWarn').textContent=+q.gst&&!co.gstin?'Add your GSTIN. Only GST-registered businesses can charge GST.':'';
- $('#totals').innerHTML=[['Subtotal',t.sub],['Discount',-t.disc],[`GST ${q.gst}%`,t.gst],['Grand Total',t.total]].map(([a,b],i)=>`<div class="flex justify-between ${i==3?'font-extrabold text-lg border-t mt-1 pt-1':''}"><span>${a}</span><span>${inr(b)}</span></div>`).join('');
- t.pay.forEach((v,n)=>$(`#pay${n}`).textContent=inr(v));
- $('#pctWarn').textContent=Math.abs(t.pct-100)<.01?'':`Percentages add up to ${t.pct}%. Make them 100%.`;
- $('#barTotal').textContent=inr(t.total);
- saveAll();
-}
-function drawRows(){
- $('#rows').innerHTML=q.items.map((i,n)=>`<div class="border rounded-lg p-2 bg-gray-50 space-y-2">
- <textarea class="f" rows="2" data-i="${n}" data-k="desc" placeholder="Description">${esc(i.desc)}</textarea>
- <div class="grid grid-cols-3 gap-2"><label>Unit${unitSel(i.unit,`data-i="${n}" data-k="unit"`)}</label>
- <label>Qty / Area<input type="number" min="0" inputmode="decimal" class="f" data-i="${n}" data-k="qty" value="${esc(i.qty)}"></label>
- <label>Rate (₹)<input type="number" min="0" inputmode="decimal" class="f" data-i="${n}" data-k="rate" value="${esc(i.rate)}"></label></div>
- <div class="flex justify-between items-center"><button class="text-red-600 text-sm py-1" data-del="${n}">Delete</button><b id="amt${n}"></b></div></div>`).join('')||'<p class="text-sm text-gray-500">No items yet. Pick a preset above or add a blank row.</p>';
-}
-function drawRates(){
- $('#preset').innerHTML='<option value="">Quick Add Preset Work…</option>'+rates.map((r,n)=>`<option value="${n}">${esc(r[0])} — ${inr(r[2])} / ${r[1]}</option>`).join('');
- $('#rates').innerHTML=rates.map((r,n)=>`<div class="border rounded-lg p-2 space-y-1"><input class="f" data-r="${n}" data-c="0" value="${esc(r[0])}" aria-label="Work name">
- <div class="flex gap-2">${unitSel(r[1],`data-r="${n}" data-c="1"`)}<input type="number" class="f" data-r="${n}" data-c="2" value="${r[2]}" aria-label="Rate"><button class="text-red-600 text-sm" data-delrate="${n}">Remove</button></div></div>`).join('');
-}
-function drawAll(){
- $$('[data-co]').forEach(e=>e.value=co[e.dataset.co]);
- $$('[data-q]').forEach(e=>e.value=q[e.dataset.q]);
- $$('[data-type]').forEach(b=>{const on=b.dataset.type===q.type;b.className='b '+(on?'bg-amber-500':'bg-gray-200');b.setAttribute('aria-pressed',on)});
- $('#miles').innerHTML=co.miles.map((m,n)=>`<div class="flex items-center gap-2"><span class="flex-1 text-sm">${m[0]}</span><input type="number" class="f" style="width:72px" data-m="${n}" value="${m[1]}" aria-label="${m[0]} percent">%<b class="w-24 text-right" id="pay${n}"></b></div>`).join('');
- drawRows();update();
-}
+    function formatINR(num) {
+      return Number(num || 0).toLocaleString('en-IN');
+    }
 
-function buildDoc(){
- const t=calc(), line=a=>a.filter(Boolean).map(esc).join('<br>');
- const row=(a,b)=>`<tr><td>${a}</td><td class="r">${b}</td></tr>`;
- $('#doc').innerHTML=`<header>${co.logo?`<img class="logo" src="${co.logo}">`:''}<div><h1>${esc(co.name)}</h1>${line([co.tag,co.city,co.phone&&'Phone: '+co.phone,co.gstin&&'GSTIN: '+co.gstin])}</div></header>
- <div style="display:flex;justify-content:space-between;gap:20px;margin-top:10px"><div><b>Quotation for</b><br>${line([q.client,q.society,q.address,q.wa])}</div>
- <div class="r"><b>Quotation ${esc(q.no)}</b><br>Date: ${niceDate(q.date)}<br>Work type: ${q.type}</div></div>
- <table><thead><tr><th>#</th><th>Description</th><th>Unit</th><th>Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead><tbody>${q.items.map((i,n)=>`<tr><td>${n+1}</td><td>${esc(i.desc)}</td><td>${i.unit}</td><td>${num(i.qty)}</td><td class="r">${inr(num(i.rate))}</td><td class="r">${inr(num(i.qty)*num(i.rate))}</td></tr>`).join('')}</tbody></table>
- <div class="keep"><table style="width:50%;margin-left:auto">${row('Subtotal',inr(t.sub))}${t.disc?row('Discount',inr(-t.disc)):''}${+q.gst?row(`GST ${q.gst}%`,inr(t.gst)):''}${row('<b>Grand Total</b>','<b>'+inr(t.total)+'</b>')}</table>
- <b>Payment schedule</b><table>${co.miles.map((m,n)=>row(`${m[0]} (${num(m[1])}%)`,inr(t.pay[n]))).join('')}</table></div>
- <div class="keep"><b>Terms and conditions</b><div style="white-space:pre-line">${esc(co.terms)}</div>
- <div style="text-align:right;margin-top:24px">For <b>${esc(co.name)}</b><br>${co.sign?`<img src="${co.sign}" style="max-height:60px;max-width:180px;margin-left:auto">`:'<div style="height:44px"></div>'}${co.signName?esc(co.signName)+'<br>':''}Authorized Signatory</div></div>`;
- document.title=`${q.no} ${q.client}`.trim();
-}
-window.addEventListener('beforeprint',buildDoc);
+    function createRoomElement(roomData = { name: "New Room", items: [{ desc: "", size: "", amount: "" }] }) {
+      const roomDiv = document.createElement('div');
+      roomDiv.className = 'room-card';
 
-function share(){
- const t=calc();
- const msg=[`*${co.name}*`,`Quotation ${q.no} | ${niceDate(q.date)}`,`Client: ${q.client||'-'}`,q.society&&`Site: ${q.society}`,`Work type: ${q.type}`,'',
- ...q.items.map((i,n)=>`${n+1}. ${i.desc}\n   ${num(i.qty)} ${i.unit} × ${inr(num(i.rate))} = ${inr(num(i.qty)*num(i.rate))}`),'',
- `Subtotal: ${inr(t.sub)}`,t.disc&&`Discount: ${inr(-t.disc)}`,+q.gst&&`GST ${q.gst}%: ${inr(t.gst)}`,`*Grand Total: ${inr(t.total)}*`,`*Advance (${num(co.miles[0][1])}%): ${inr(t.pay[0])}*`,'',co.phone&&`Contact: ${co.phone}`].filter(x=>x===''||x).join('\n');
- let p=q.wa.replace(/\D/g,'').replace(/^0+/,'');if(p.length===10)p='91'+p;
- window.open(`https://wa.me/${p}?text=${encodeURIComponent(msg)}`,'_blank');
-}
+      roomDiv.innerHTML = `
+        <div class="room-header">
+          <input type="text" class="room-title-input" value="${roomData.name}" placeholder="Room Name (e.g. 2nd Room / Hall)" />
+          <button class="btn-danger no-print" onclick="removeRoom(this)">Remove Room</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Furniture / Work Description</th>
+              <th style="width:160px;">Size (Feet/Inch)</th>
+              <th class="amount-col">Amount (&#8377;)</th>
+              <th class="no-print" style="width:40px;"></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="room-footer">
+          <button class="btn-secondary no-print" style="padding:5px 10px; font-size:12px;" onclick="addItemRow(this)">+ Add Item</button>
+          <div><strong>Room Total: &#8377; <span class="room-subtotal">0</span></strong></div>
+        </div>
+      `;
 
-document.addEventListener('input',e=>{const el=e.target,d=el.dataset;
- if(d.co)co[d.co]=el.value;
- else if(d.q)q[d.q]=el.value;
- else if(d.k)q.items[d.i][d.k]=el.value;
- else if(d.m)co.miles[d.m][1]=el.value;
- else if(d.r){rates[d.r][d.c]=d.c==='2'?num(el.value):el.value;return}
- else return;
- update();
-});
-document.addEventListener('change',e=>{const el=e.target;
- if(el.id==='preset'&&el.value!==''){const r=rates[el.value];q.items.push({desc:r[0],unit:r[1],qty:'',rate:r[2]});el.value='';drawRows();update()}
- const k=el.dataset.img,file=k&&el.files[0];
- if(file){const img=new Image();img.onload=()=>{const s=Math.min(1,400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);co[k]=c.toDataURL('image/png');URL.revokeObjectURL(img.src);alert(store('qm_co',co)?'Image saved':'Image too large to save')};img.onerror=()=>alert('Could not read this image. Try a JPG or PNG.');img.src=URL.createObjectURL(file)}
-});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.type){q.type=d.type;drawAll()}
- if(d.del){q.items.splice(d.del,1);drawRows();update()}
- if(d.delrate){rates.splice(d.delrate,1);drawRates()}
- const a=d.act;
- if(a==='blank'){q.items.push({desc:'',unit:'sq.ft',qty:'',rate:''});drawRows();update()}
- if(a==='addRate'){rates.push(['New work','sq.ft',0]);drawRates()}
- if(a==='saveRates'){const ok=store('qm_rates',rates);drawRates();alert(ok?'Rate card saved':'Could not save rate card')}
- if(a==='rmlogo'||a==='rmsign'){const k=a.slice(2);co[k]='';$(`[data-img="${k}"]`).value='';saveAll();alert('Removed')}
- if(a==='print'){buildDoc();window.print()}
- if(a==='share'){if(!q.items.length)return alert('Add at least one work item first.');share()}
- if(a==='reset'&&confirm('Start a new quote? Client and items will be cleared.')){
-  const m=String(q.no).match(/(\d+)$/);seq=(m?+m[1]:seq)+1;store('qm_seq',seq);q=fresh();drawAll();scrollTo(0,0)}
-});
-drawRates();drawAll();
-</script>
+      const tbody = roomDiv.querySelector('tbody');
+      roomData.items.forEach(item => {
+        tbody.appendChild(createItemRow(item));
+      });
+
+      return roomDiv;
+    }
+
+    function createItemRow(item = { desc: "", size: "", amount: "" }) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input type="text" value="${item.desc}" placeholder="e.g. TV Unit / Wardrobe" /></td>
+        <td><input type="text" value="${item.size}" placeholder="e.g. 8 x 9 feet" /></td>
+        <td class="amount-col"><input type="number" value="${item.amount}" placeholder="0" oninput="recalculateTotals()" /></td>
+        <td class="no-print"><button class="btn-danger" onclick="removeItemRow(this)">X</button></td>
+      `;
+      return tr;
+    }
+
+    function addRoom() {
+      const container = document.getElementById('roomsContainer');
+      container.appendChild(createRoomElement());
+      recalculateTotals();
+    }
+
+    function removeRoom(btn) {
+      btn.closest('.room-card').remove();
+      recalculateTotals();
+    }
+
+    function addItemRow(btn) {
+      const tbody = btn.closest('.room-card').querySelector('tbody');
+      tbody.appendChild(createItemRow());
+    }
+
+    function removeItemRow(btn) {
+      btn.closest('tr').remove();
+      recalculateTotals();
+    }
+
+    function recalculateTotals() {
+      let grandTotal = 0;
+      document.querySelectorAll('.room-card').forEach(card => {
+        let roomSum = 0;
+        card.querySelectorAll('tbody tr').forEach(row => {
+          const val = parseFloat(row.querySelector('input[type="number"]').value) || 0;
+          roomSum += val;
+        });
+        card.querySelector('.room-subtotal').textContent = formatINR(roomSum);
+        grandTotal += roomSum;
+      });
+      document.getElementById('grandTotal').textContent = formatINR(grandTotal);
+    }
+
+    const container = document.getElementById('roomsContainer');
+    initialRooms.forEach(r => container.appendChild(createRoomElement(r)));
+    recalculateTotals();
+
+    // Drawing Canvas Logic
+    const canvas = document.getElementById('drawCanvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#0f172a';
+
+    function setPenColor(color) {
+      ctx.strokeStyle = color;
+    }
+
+    function getCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * scaleX,
+        y: (clientY - rect.top) * scaleY
+      };
+    }
+
+    function startDraw(e) {
+      drawing = true;
+      const pos = getCoords(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function draw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const pos = getCoords(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }
+
+    function stopDraw() {
+      drawing = false;
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', stopDraw);
+    canvas.addEventListener('mouseout', stopDraw);
+
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', draw, { passive: false });
+    canvas.addEventListener('touchend', stopDraw);
+
+    function clearCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function toggleSketchPad() {
+      const pad = document.getElementById('sketchPadBox');
+      pad.style.display = pad.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function attachSketch() {
+      const dataUrl = canvas.toDataURL('image/png');
+      const label = document.getElementById('sketchLabelInput').value || 'Furniture Sketch & Size';
+
+      const grid = document.getElementById('savedSketchesGrid');
+      const section = document.getElementById('attachedSketchesSection');
+      section.style.display = 'block';
+
+      const item = document.createElement('div');
+      item.className = 'sketch-item';
+      item.innerHTML = `<img src="${dataUrl}" alt="Furniture Sketch" /><input type="text" class="sketch-caption" value="${label}" /><button class="btn-danger no-print" style="margin-top:6px;" onclick="removeSketch(this)">Remove Sketch</button>`;
+      grid.appendChild(item);
+
+      clearCanvas();
+      document.getElementById('sketchLabelInput').value = '';
+    }
+
+    function removeSketch(btn) {
+      btn.closest('.sketch-item').remove();
+      const grid = document.getElementById('savedSketchesGrid');
+      if (grid.children.length === 0) {
+        document.getElementById('attachedSketchesSection').style.display = 'none';
+      }
+    }
+
+    function shareWhatsApp() {
+      const client = document.getElementById('clientName').value || 'Sir/Madam';
+      const total = document.getElementById('grandTotal').textContent;
+      let msg = `*RAJU JAISWAL - Carpentry & Interior Estimate*\nClient: ${client}\n\n`;
+
+      document.querySelectorAll('.room-card').forEach(card => {
+        const roomName = card.querySelector('.room-title-input').value;
+        const sub = card.querySelector('.room-subtotal').textContent;
+        msg += `*${roomName}*: Rs. ${sub}\n`;
+      });
+
+      msg += `\n*Total Estimate:* Rs. ${total}\n(No GST applicable)`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
 </body>
 </html>
