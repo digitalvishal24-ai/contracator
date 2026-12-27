@@ -25,7 +25,7 @@
     }
 
     .toolbar {
-      max-width: 850px;
+      max-width: 900px;
       margin: 0 auto 16px auto;
       background: #ffffff;
       padding: 12px 16px;
@@ -90,10 +90,10 @@
 
     /* A4 Paper Container */
     .sheet {
-      max-width: 850px;
+      max-width: 900px;
       margin: 0 auto;
       background: #ffffff;
-      padding: 28px 32px;
+      padding: 26px 30px;
       border-radius: 6px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
       border-top: 6px solid var(--brand-red);
@@ -182,7 +182,7 @@
       border: 1px solid #cbd5e1;
       border-radius: 6px;
       margin-bottom: 16px;
-      overflow: hidden;
+      overflow-x: auto;
     }
 
     .room-header {
@@ -209,23 +209,24 @@
     }
 
     th, td {
-      padding: 8px 10px;
+      padding: 7px 8px;
       border-bottom: 1px solid #e2e8f0;
       text-align: left;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     th {
       background: #f1f5f9;
       font-weight: 700;
       color: #334155;
+      white-space: nowrap;
     }
 
     td input {
       width: 100%;
       border: 1px solid transparent;
-      padding: 4px 6px;
-      font-size: 14px;
+      padding: 4px 5px;
+      font-size: 13.5px;
       border-radius: 4px;
     }
 
@@ -235,14 +236,31 @@
       background: #fffbeb;
     }
 
+    .num-col {
+      text-align: right;
+      width: 95px;
+    }
+
+    .num-col input {
+      text-align: right;
+    }
+
+    .sqft-col {
+      text-align: right;
+      width: 90px;
+      font-weight: 600;
+      color: #475569;
+    }
+
     .amount-col {
       text-align: right;
-      width: 140px;
+      width: 120px;
     }
 
     .amount-col input {
       text-align: right;
-      font-weight: 600;
+      font-weight: 700;
+      color: #0f172a;
     }
 
     .room-footer {
@@ -262,7 +280,7 @@
     }
 
     .total-table {
-      width: 320px;
+      width: 340px;
       border: 2px solid var(--brand-red);
       border-radius: 6px;
       overflow: hidden;
@@ -372,7 +390,7 @@
       }
       .sheet {
         box-shadow: none;
-        padding: 12px;
+        padding: 10px;
         max-width: 100%;
       }
       .room-card {
@@ -481,15 +499,15 @@
       {
         name: "1st Room",
         items: [
-          { desc: "Bedroom Kapat", size: "8 x 9 feet", amount: 100800 },
-          { desc: "Bed and Side Table", size: "", amount: 48400 },
-          { desc: "Dressing Table", size: "2 x 6 feet", amount: 16800 }
+          { desc: "Bedroom Kapat", w: 8, h: 9, rate: 1400, amount: 100800 },
+          { desc: "Bed and Side Table", w: "", h: "", rate: "", amount: 48400 },
+          { desc: "Dressing Table", w: 2, h: 6, rate: 1400, amount: 16800 }
         ]
       },
       {
         name: "Kitchen",
         items: [
-          { desc: "Kitchen Kapat", size: "30 x 9 feet", amount: 32200 }
+          { desc: "Kitchen Kapat", w: 30, h: 9, rate: "", amount: 32200 }
         ]
       }
     ];
@@ -500,7 +518,7 @@
 
     function createRoomElement(roomData) {
       if (!roomData) {
-        roomData = { name: "New Room", items: [{ desc: "", size: "", amount: "" }] };
+        roomData = { name: "New Room", items: [{ desc: "", w: "", h: "", rate: "", amount: "" }] };
       }
       const roomDiv = document.createElement('div');
       roomDiv.className = 'room-card';
@@ -517,10 +535,13 @@
       table.innerHTML = `
         <thead>
           <tr>
-            <th>Furniture / Work Description</th>
-            <th style="width:160px;">Size (Feet/Inch)</th>
+            <th>Furniture / Work</th>
+            <th class="num-col">Width (ft)</th>
+            <th class="num-col">Height (ft)</th>
+            <th class="sqft-col">Total Sq.ft</th>
+            <th class="num-col">Rate (&#8377;)</th>
             <th class="amount-col">Amount (&#8377;)</th>
-            <th class="no-print" style="width:40px;"></th>
+            <th class="no-print" style="width:36px;"></th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -535,7 +556,10 @@
       footerDiv.className = 'room-footer';
       footerDiv.innerHTML = `
         <button class="btn-secondary no-print" style="padding:5px 10px; font-size:12px;" onclick="addItemRow(this)">+ Add Item</button>
-        <div><strong>Room Total: &#8377; <span class="room-subtotal">0</span></strong></div>
+        <div>
+          <span style="margin-right:16px; color:#475569; font-weight:600;">Total Area: <span class="room-sqft">0</span> sq.ft</span>
+          <strong>Room Total: &#8377; <span class="room-subtotal">0</span></strong>
+        </div>
       `;
       roomDiv.appendChild(footerDiv);
 
@@ -544,16 +568,40 @@
 
     function createItemRow(item) {
       if (!item) {
-        item = { desc: "", size: "", amount: "" };
+        item = { desc: "", w: "", h: "", rate: "", amount: "" };
       }
+      const wVal = parseFloat(item.w) || 0;
+      const hVal = parseFloat(item.h) || 0;
+      const sqft = (wVal > 0 && hVal > 0) ? (wVal * hVal) : "";
+
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td><input type="text" value="${item.desc}" placeholder="e.g. TV Unit / Wardrobe" /></td>
-        <td><input type="text" value="${item.size}" placeholder="e.g. 8 x 9 feet" /></td>
-        <td class="amount-col"><input type="number" value="${item.amount}" placeholder="0" oninput="recalculateTotals()" /></td>
+        <td><input type="text" class="desc-input" value="${item.desc}" placeholder="e.g. Wardrobe / Table" /></td>
+        <td class="num-col"><input type="number" step="any" class="w-input" value="${item.w}" placeholder="0" oninput="handleDimensionChange(this)" /></td>
+        <td class="num-col"><input type="number" step="any" class="h-input" value="${item.h}" placeholder="0" oninput="handleDimensionChange(this)" /></td>
+        <td class="sqft-col"><span class="sqft-display">${sqft}</span></td>
+        <td class="num-col"><input type="number" step="any" class="rate-input" value="${item.rate}" placeholder="Rate" oninput="handleDimensionChange(this)" /></td>
+        <td class="amount-col"><input type="number" step="any" class="amt-input" value="${item.amount}" placeholder="0" oninput="recalculateTotals()" /></td>
         <td class="no-print"><button class="btn-danger" onclick="removeItemRow(this)">X</button></td>
       `;
       return tr;
+    }
+
+    function handleDimensionChange(input) {
+      const row = input.closest('tr');
+      const w = parseFloat(row.querySelector('.w-input').value) || 0;
+      const h = parseFloat(row.querySelector('.h-input').value) || 0;
+      const rate = parseFloat(row.querySelector('.rate-input').value) || 0;
+      const sqftSpan = row.querySelector('.sqft-display');
+      const amtInput = row.querySelector('.amt-input');
+
+      const sqft = w * h;
+      sqftSpan.textContent = sqft > 0 ? Number(sqft.toFixed(2)) : "";
+
+      if (sqft > 0 && rate > 0) {
+        amtInput.value = Math.round(sqft * rate);
+      }
+      recalculateTotals();
     }
 
     function addRoom() {
@@ -581,10 +629,14 @@
       let grandTotal = 0;
       document.querySelectorAll('.room-card').forEach(function(card) {
         let roomSum = 0;
+        let roomSqft = 0;
         card.querySelectorAll('tbody tr').forEach(function(row) {
-          const val = parseFloat(row.querySelector('input[type="number"]').value) || 0;
+          const val = parseFloat(row.querySelector('.amt-input').value) || 0;
+          const sq = parseFloat(row.querySelector('.sqft-display').textContent) || 0;
           roomSum += val;
+          roomSqft += sq;
         });
+        card.querySelector('.room-sqft').textContent = Number(roomSqft.toFixed(2));
         card.querySelector('.room-subtotal').textContent = formatINR(roomSum);
         grandTotal += roomSum;
       });
@@ -597,6 +649,7 @@
     });
     recalculateTotals();
 
+    // Drawing Canvas Logic
     const canvas = document.getElementById('drawCanvas');
     const ctx = canvas.getContext('2d');
     let drawing = false;
@@ -690,7 +743,8 @@
       document.querySelectorAll('.room-card').forEach(function(card) {
         const roomName = card.querySelector('.room-title-input').value;
         const sub = card.querySelector('.room-subtotal').textContent;
-        msg += `*${roomName}*: Rs. ${sub}\n`;
+        const area = card.querySelector('.room-sqft').textContent;
+        msg += `*${roomName}* (${area} sq.ft): Rs. ${sub}\n`;
       });
 
       msg += `\n*Total Estimate:* Rs. ${total}\n(No GST applicable)`;
